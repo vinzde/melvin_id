@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Melvin — Digital Infrastructure, Web &amp; Bot Solutions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="gate-locked">
+
+  <!-- =========================================================
+       KINETIC CORE WELCOME GATE & SPLIT-SHUTTER REVEAL
+       ========================================================= -->
+  <div id="melvin-welcome-gate" role="dialog" aria-modal="true" aria-label="Melvin Portal Initialization">
+    <div class="gate-shutter gate-shutter-top"></div>
+    <div class="gate-shutter gate-shutter-bottom"></div>
+    <div class="gate-grid-bg"></div>
+    <div class="gate-seam-flare"></div>
+
+    <div class="gate-bracket tl"></div>
+    <div class="gate-bracket tr"></div>
+    <div class="gate-bracket bl"></div>
+    <div class="gate-bracket br"></div>
+
+    <button type="button" class="gate-skip-btn" onclick="skipWelcomeGate()">[ SKIP INTRO ↵ ]</button>
+
+    <div class="gate-core-stage">
+      <div class="gate-top-tag">NEURAL INFRASTRUCTURE GATEWAY</div>
+
+      <div class="kinetic-reactor">
+        <svg class="reactor-svg" viewBox="0 0 146 146" fill="none">
+          <circle cx="73" cy="73" r="68" stroke="rgba(56, 189, 248, 0.16)" stroke-width="1.5" />
+          <g class="reactor-ring-outer">
+            <circle cx="73" cy="73" r="62" stroke="#38bdf8" stroke-width="2" stroke-dasharray="34 18 10 18" stroke-linecap="round" />
+          </g>
+          <g class="reactor-ring-inner">
+            <circle cx="73" cy="73" r="51" stroke="#818cf8" stroke-width="1.75" stroke-dasharray="22 14 6 14" stroke-linecap="round" />
+          </g>
+        </svg>
+        <div class="reactor-emblem">
+          <span class="reactor-letter">M</span>
+          <span class="reactor-scanline"></span>
+        </div>
+      </div>
+
+      <div class="gate-welcome-title">WELCOME TO MELVIN</div>
+      <div class="gate-welcome-sub">Digital Infrastructure • Web Engineering • Bot &amp; Cloud</div>
+
+      <div class="gate-terminal-box">
+        <div class="boot-line" id="boot-step-1">
+          <span>[INIT] MELVIN_CORE_OS v4.2.8</span>
+          <span class="tag-cyan">BOOT</span>
+        </div>
+        <div class="boot-line" id="boot-step-2">
+          <span>[AUTH] VERIFYING TLS 1.3 &amp; NODE SG-JKT</span>
+          <span class="tag-ok">SECURE</span>
+        </div>
+        <div class="boot-line" id="boot-step-3">
+          <span>[LOAD] WEB • BOT • CLOUD INFRASTRUCTURE</span>
+          <span class="tag-cyan">SYNCED</span>
+        </div>
+        <div class="boot-line" id="boot-step-4">
+          <span>[READY] WELCOME TO MELVIN PORTAL</span>
+          <span class="tag-ok">ONLINE</span>
+        </div>
+      </div>
+
+      <div class="gate-progress-wrap">
+        <div class="gate-progress-meta">
+          <span id="gate-status-label">INITIALIZING CORE TELEMETRY...</span>
+          <span class="gate-percent" id="gate-percent-text">00%</span>
+        </div>
+        <div class="gate-bar-track">
+          <div class="gate-bar-fill" id="gate-bar-fill"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ambient Background Layers -->
+  <div class="aurora-canvas"></div>
+  <div class="grid-overlay"></div>
+  <div class="bubbles-layer" id="bubbles-layer" aria-hidden="true"></div>
+
+  <!-- Background Audio Element -->
+  <audio id="bg-music" loop preload="auto"></audio>
+
+  <!-- Main Portal Container -->
+  <div class="wrapper">
+
+    <!-- Multi-Bar Flow Telemetry Strip Group (Right Above MELVIN SYSTEMS ONLINE) -->
+    <div class="flow-telemetry-group flow-group-top" aria-label="Top System Telemetry Strips">
+      <!-- Bar 1: Build, Environment & Region -->
+      <div class="flow-telemetry-bar">
+        <div class="flow-group">
+          <span class="hud-badge-dev">DEV // MELVIN</span>
+          <span class="hud-muted">BUILD v4.2.8-PROD</span>
+          <span class="hud-divider hide-mobile"></span>
+          <span class="hud-badge-cyan">ENV: PRODUCTION</span>
+        </div>
+        <div class="flow-group">
+          <span class="hud-muted">REGION: SG-JKT-01</span>
+          <span class="hud-divider hide-mobile"></span>
+          <span class="hud-badge-emerald hide-mobile">UPTIME: 99.98%</span>
+        </div>
+      </div>
+
+      <!-- Bar 2: Edge Ping, TLS, API Gateway & Webhook -->
+      <div class="flow-telemetry-bar compact-strip">
+        <div class="flow-group">
+          <span class="pulse-dot" style="width:6px;height:6px;"></span>
+          <span class="hud-badge-emerald" id="hud-live-ping">11ms • SG-EDGE</span>
+          <span class="hud-divider hide-mobile"></span>
+          <span class="hud-muted hide-mobile">TLS 1.3 / AES-256</span>
+        </div>
+        <div class="flow-group">
+          <span class="hud-badge-cyan">API GATEWAY: ACTIVE</span>
+          <span class="hud-divider hide-mobile"></span>
+          <span class="hud-muted hide-mobile">WEBHOOK: <strong class="hud-val-emerald">200 OK</strong></span>
+        </div>
+      </div>
+
+      <!-- Bar 3: Node Runtime, System Load & Memory -->
+      <div class="flow-telemetry-bar compact-strip">
+        <div class="flow-group">
+          <span class="hud-badge-indigo">NODE v22.11</span>
+          <span class="hud-divider hide-mobile"></span>
+          <span class="hud-muted">LOAD: <span class="hud-val-cyan" id="hud-sys-load">0.24</span></span>
+          <span class="hud-divider"></span>
+          <span class="hud-muted">MEM: <span class="hud-val-emerald" id="hud-mem-usage">42%</span></span>
+        </div>
+        <div class="flow-group hide-mobile">
+          <span class="hud-muted">RUNTIME: <span class="hud-val-emerald">DOCKER + PM2 READY</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top Status & Utility Bar -->
+    <div class="top-bar">
+      <div class="status-pill">
+        <span class="pulse-dot"></span>
+        <span>MELVIN SYSTEMS ONLINE</span>
+      </div>
+      <div class="top-actions">
+        <span class="live-clock-chip" id="live-clock">00:00:00 WIB</span>
+
+        <button class="icon-btn music-btn" onclick="toggleMusic()" id="music-toggle" title="Putar / Hentikan Musik Latar">
+          <span class="eq-bars">
+            <span></span><span></span><span></span>
+          </span>
+          <span id="music-label">Musik: OFF</span>
+        </button>
+
+        <button class="icon-btn" onclick="toggleTheme()" id="theme-toggle">🌙 Gelap</button>
+      </div>
+    </div>
+
+    <!-- Hero Profile & Key Metrics -->
+    <section id="sec-profil" class="hero-grid">
+      <div class="bento-card">
+        <div class="profile-header">
+          <div class="logo-box">
+            <div class="logo-inner" id="logo-container"></div>
+          </div>
+          <div class="brand-title-wrap">
+            <h1>
+              <span id="brand-name">Melvin</span>
+              <span class="verified-badge" title="Akun Resmi Terverifikasi">✓</span>
+            </h1>
+            <div class="brand-tagline" id="brand-tagline">Web Engineering • Bot Automation • Cloud &amp; Panel</div>
+          </div>
+        </div>
+
+        <p class="hero-desc" id="hero-description"></p>
+
+        <div class="hero-cta-row">
+          <a href="#sec-payment" class="btn-primary">💳 Pembayaran &amp; QRIS</a>
+          <a href="#sec-downloader" class="btn-secondary">📥 Downloader Gratis</a>
+          <a href="#sec-review" class="btn-secondary">⭐ Ulasan 5.0</a>
+          <a href="#sec-sosmed" class="btn-secondary">🌐 Sosial Media</a>
+          <a id="hero-wa-btn" href="#" target="_blank" rel="noopener" class="btn-secondary">💬 Chat Admin</a>
+        </div>
+      </div>
+
+      <div class="bento-card metrics-stack">
+        <div class="metric-mini">
+          <div>
+            <div class="metric-label">Keandalan Infrastruktur</div>
+            <div style="font-size:0.74rem;color:var(--text-muted)">Monitoring Node 24/7</div>
+          </div>
+          <div class="metric-value">99.9%</div>
+        </div>
+        <div class="metric-mini">
+          <div>
+            <div class="metric-label">Proyek &amp; Klien Aktif</div>
+            <div style="font-size:0.74rem;color:var(--text-muted)">Web, Bot &amp; Cloud Server</div>
+          </div>
+          <div class="metric-value">500+</div>
+        </div>
+        <div class="metric-mini">
+          <div>
+            <div class="metric-label">Rating Kepuasan Klien</div>
+            <div style="font-size:0.74rem;color:var(--text-muted)">320+ Ulasan Bintang 5</div>
+          </div>
+          <div class="metric-value">5.0 ★</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Verification Console -->
+    <section class="bento-card check-console">
+      <div class="console-header">
+        <div class="console-title">🛡️ Pusat Cek &amp; Verifikasi Resmi</div>
+        <div class="console-tabs">
+          <button class="c-tab active" onclick="switchConsoleTab('invoice', this)">Cek Pesanan</button>
+          <button class="c-tab" onclick="switchConsoleTab('verify', this)">Cek Kontak Asli</button>
+          <button class="c-tab" onclick="switchConsoleTab('ping', this)">Cek Ping Node</button>
+        </div>
+      </div>
+
+      <div id="pane-invoice" class="console-pane active">
+        <div class="input-group">
+          <input type="text" id="invoice-input" class="console-input" placeholder="Masukkan Kode Invoice (contoh: MLV-8821)" onkeydown="if(event.key==='Enter') checkInvoice()" />
+          <button class="btn-primary" onclick="checkInvoice()">Cek Status</button>
+        </div>
+        <div class="sample-chips">
+          <span>Contoh kode aktif:</span>
+          <span class="sample-chip" onclick="fillInvoice('MLV-8821')">MLV-8821</span>
+          <span class="sample-chip" onclick="fillInvoice('MLV-9045')">MLV-9045</span>
+          <span class="sample-chip" onclick="fillInvoice('MLV-7710')">MLV-7710</span>
+        </div>
+        <div id="invoice-result" class="check-result"></div>
+      </div>
+
+      <div id="pane-verify" class="console-pane">
+        <div class="input-group">
+          <input type="text" id="verify-input" class="console-input" placeholder="Ketik Nomor WA, Username Tele, atau No. Rekening..." onkeydown="if(event.key==='Enter') verifyContact()" />
+          <button class="btn-primary" onclick="verifyContact()">Verifikasi</button>
+        </div>
+        <div class="sample-chips">
+          <span>Pastikan hanya bertransaksi dengan kontak/rekening yang tervalidasi resmi milik Melvin.</span>
+        </div>
+        <div id="verify-result" class="check-result"></div>
+      </div>
+
+      <div id="pane-ping" class="console-pane">
+        <div class="ping-grid" id="ping-grid"></div>
+        <div style="margin-top: 10px; text-align: right;">
+          <button class="icon-btn" onclick="refreshPing()">↻ Refresh Latency</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ALL-IN-ONE MEDIA DOWNLOADER SECTION (OPSI 2)
+         ========================================================= -->
+    <section id="sec-downloader" class="bento-card downloader-bento">
+      <div class="dl-header">
+        <div>
+          <div class="dl-title-row">
+            <h2>📥 Melvin Media Downloader</h2>
+            <span class="hud-badge-cyan">FREE API TOOL</span>
+          </div>
+          <p class="dl-subtitle">Unduh video TikTok tanpa watermark, YouTube MP4/MP3, Instagram Reels, hingga Twitter/X secara instan.</p>
+        </div>
+        <span class="hud-badge-emerald" id="dl-detected-platform">AUTO DETECT</span>
+      </div>
+
+      <!-- Platform & Format Selector -->
+      <div class="dl-platform-bar">
+        <button type="button" class="dl-plat-btn active" data-plat="auto" onclick="selectDlPlatform('auto', this)">✨ Auto Detect</button>
+        <button type="button" class="dl-plat-btn" data-plat="tiktok" onclick="selectDlPlatform('tiktok', this)">🎵 TikTok No-WM</button>
+        <button type="button" class="dl-plat-btn" data-plat="youtube" onclick="selectDlPlatform('youtube', this)">▶️ YouTube MP4</button>
+        <button type="button" class="dl-plat-btn" data-plat="ytmp3" onclick="selectDlPlatform('ytmp3', this)">🎧 YouTube MP3</button>
+        <button type="button" class="dl-plat-btn" data-plat="instagram" onclick="selectDlPlatform('instagram', this)">📸 Instagram</button>
+        <button type="button" class="dl-plat-btn" data-plat="twitter" onclick="selectDlPlatform('twitter', this)">𝕏 Twitter / FB</button>
+      </div>
+
+      <!-- URL Input & Action Buttons -->
+      <div class="dl-input-wrap">
+        <input
+          type="url"
+          id="dl-url-input"
+          class="console-input dl-url-field"
+          placeholder="Tempel tautan TikTok, YouTube, Instagram, atau X di sini..."
+          oninput="handleDlInputChange(this.value)"
+          onkeydown="if(event.key==='Enter') startMediaDownload()"
+        />
+        <div class="dl-action-btns">
+          <button type="button" class="icon-btn dl-paste-btn" onclick="pasteDlUrl()" title="Tempel dari Clipboard">📋 Tempel</button>
+          <button type="button" class="icon-btn dl-clear-btn" onclick="clearDlUrl()" title="Bersihkan Input">✕</button>
+          <button type="button" class="btn-primary dl-submit-btn" id="dl-submit-btn" onclick="startMediaDownload()">
+            ⬇ Proses Media
+          </button>
+        </div>
+      </div>
+
+      <!-- Status / Loading / Error Feedback -->
+      <div id="dl-feedback" class="dl-feedback"></div>
+
+      <!-- Result Preview Card -->
+      <div id="dl-result-card" class="dl-result-card"></div>
+
+      <div class="dl-footer-note">
+        <span>⚡ Ingin pasang fitur Auto-Downloader seperti ini di Website atau Bot WhatsApp/Telegram kamu?</span>
+        <a id="dl-order-api-btn" href="#" target="_blank" rel="noopener">Order Jasa Integrasi API →</a>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="sec-layanan">
+      <div class="section-head">
+        <h2>Layanan &amp; Solusi Online</h2>
+        <div class="filter-pills">
+          <button class="filter-pill active" onclick="filterServices('all', this)">Semua</button>
+          <button class="filter-pill" onclick="filterServices('web', this)">Web &amp; bot</button>
+        
+          <button class="filter-pill" onclick="filterServices('server', this)">VPS &amp; Panel</button>
+          <button class="filter-pill" onclick="filterServices('domain', this)">Domain &amp; Cloud </button>
+          <button class="filter-pill" onclick="filterServices('jasa', this)">Jasa</button>
+        </div>
+      </div>
+      <div class="services-grid" id="services-grid"></div>
+    </section>
+
+    <!-- Client Reviews Section -->
+    <section id="sec-review">
+      <div class="section-head">
+        <h2>Ulasan &amp; Testimoni Klien</h2>
+        <div class="filter-pills">
+          <button class="filter-pill active" onclick="filterReviews('all', this)">Semua (5★)</button>
+          <button class="filter-pill" onclick="filterReviews('web', this)">Website</button>
+          <button class="filter-pill" onclick="filterReviews('bot', this)">Bot Auto</button>
+          <button class="filter-pill" onclick="filterReviews('server', this)">Panel &amp; VPS</button>
+        </div>
+      </div>
+
+      <div class="rating-summary-banner">
+        <div class="rating-score-box">
+          <div class="rating-big-num">5.0</div>
+          <div>
+            <div class="stars-row">★★★★★</div>
+            <div class="rating-sub">Berdasarkan <strong>328 ulasan terverifikasi</strong> pelanggan Melvin</div>
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <span class="service-tag" style="background:rgba(52,211,153,0.14);color:var(--accent-emerald);">⚡ Respon Cepat</span>
+          <span class="service-tag" style="background:rgba(251,191,36,0.14);color:var(--accent-amber);">🛡️ Bergaransi</span>
+        </div>
+      </div>
+
+      <div class="reviews-grid" id="reviews-grid"></div>
+    </section>
+
+    <!-- Payment & QRIS Section -->
+    <section id="sec-payment">
+      <div class="section-head">
+        <h2>Pembayaran Resmi</h2>
+      </div>
+      <div class="bento-card payment-grid">
+        <div class="qris-panel">
+          <div class="qris-badge">QRIS ALL PAYMENT</div>
+          <div class="qris-title" id="qris-merchant">MELVIN DIGITAL</div>
+          <div class="qris-nmid" id="qris-nmid">NMID: ID1026998811223</div>
+          <div class="qris-img-box">
+            <img id="qris-image" src="" alt="QRIS Melvin" />
+          </div>
+          <div class="qris-btn-row">
+            <button class="qris-btn" onclick="openQrModal()">🔍 Perbesar</button>
+            <button class="qris-btn primary" onclick="downloadQr()">⬇ Simpan QR</button>
+          </div>
+        </div>
+
+        <div class="wallets-stack">
+          <div id="wallets-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+          <div style="margin-top:6px;padding:12px 14px;border-radius:14px;background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.25);font-size:0.8rem;color:var(--text-muted);line-height:1.55;">
+            Mendukung <strong style="color:var(--text-main)">DANA, GoPay, OVO, ShopeePay, BCA, BRI, Mandiri, SeaBank</strong> &amp; seluruh aplikasi berlogo QRIS. Wajib kirim bukti transfer ke Admin setelah membayar.
+          </div>
+          <a id="pay-confirm-wa" href="#" target="_blank" rel="noopener" class="btn-primary" style="justify-content:center;">
+            Kirim Bukti Pembayaran via WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Official Social Channels -->
+    <section id="sec-sosmed">
+      <div class="section-head">
+        <h2>Sosial Media &amp; Saluran Resmi</h2>
+      </div>
+      <div class="social-grid" id="social-grid"></div>
+    </section>
+
+    <!-- Multi-Bar Flow Telemetry Strip Group (Right Below Sosial Media & Saluran Resmi) -->
+    <footer class="flow-telemetry-group flow-group-bottom" aria-label="Bottom Telemetry & Support Strips">
+      <!-- Bar 1: Live Activity Ticker & Admin SLA -->
+      <div class="flow-telemetry-bar">
+        <div class="flow-group">
+          <span class="pulse-dot" style="width:6px;height:6px;background:var(--accent-cyan);"></span>
+          <span class="hud-ticker-text" id="hud-activity-ticker">[DEV] Webhook QRIS Listener Active</span>
+        </div>
+        <div class="flow-group">
+          <span class="hud-badge-emerald">ADMIN 24/7</span>
+          <span class="hud-divider hide-mobile"></span>
+          <span class="hud-badge-amber hide-mobile">SLA &lt;5 MIN</span>
+        </div>
+      </div>
+
+      <!-- Bar 2: Git / CI-CD Pipeline Status -->
+      <div class="flow-telemetry-bar compact-strip">
+        <div class="flow-group">
+          <span class="hud-badge-cyan">BRANCH: main</span>
+          <span class="hud-divider"></span>
+          <span class="hud-muted">COMMIT: #9f4a2c</span>
+        </div>
+        <div class="flow-group">
+          <span class="hud-badge-emerald">CI/CD: PASSED</span>
+          <span class="hud-divider hide-mobile"></span>
+          <span class="hud-muted hide-mobile">AUTO-DEPLOY: ENABLED</span>
+        </div>
+      </div>
+
+      <!-- Bar 3: Perimeter Security & Stack Tags -->
+      <div class="flow-telemetry-bar compact-strip">
+        <div class="flow-group">
+          <span class="hud-muted">FIREWALL: <span class="hud-val-emerald">ARMED</span></span>
+          <span class="hud-divider"></span>
+          <span class="hud-muted">ANTI-DDOS: <span class="hud-val-cyan">L7</span></span>
+          <span class="hud-divider hide-mobile"></span>
+          <span class="hud-muted hide-mobile">SSL: <span class="hud-val-cyan">AUTO-RENEW</span></span>
+        </div>
+        <div class="flow-group hide-mobile">
+          <span class="hud-badge-indigo">NODE.JS</span>
+          <span class="hud-badge-indigo">PYTHON</span>
+          <span class="hud-badge-indigo">CLOUD VPS</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Bottom Floating Navigation Dock -->
+  <nav class="floating-dock" aria-label="Navigasi Utama">
+    <a href="#sec-profil" class="dock-item active" onclick="setDockActive(this)">👤 Profil</a>
+    <a href="#sec-downloader" class="dock-item" onclick="setDockActive(this)">📥 Downloader</a>
+    <a href="#sec-layanan" class="dock-item" onclick="setDockActive(this)">⚡ Layanan</a>
+    <a href="#sec-review" class="dock-item" onclick="setDockActive(this)">⭐ Review</a>
+    <a href="#sec-payment" class="dock-item" onclick="setDockActive(this)">💳 Payment</a>
+    <a href="#sec-sosmed" class="dock-item" onclick="setDockActive(this)">🌐 Sosmed</a>
+  </nav>
+
+  <!-- QRIS Zoom Modal -->
+  <div class="modal-overlay" id="qr-modal" onclick="closeQrModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <strong style="font-family:'Outfit',sans-serif;font-size:1.1rem;" id="modal-qris-title">QRIS Melvin</strong>
+      <img id="modal-qris-img" src="" alt="QRIS Zoom" />
+      <button class="btn-primary" style="width:100%;justify-content:center;" onclick="closeQrModal()">Tutup</button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite">Tersalin!</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
